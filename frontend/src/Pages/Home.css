@@ -1,0 +1,33 @@
+.home-page { background:white; padding-bottom:30px; }
+.banner { position:relative; height:350px; overflow:hidden; }
+.banner img { width:100%; height:100%; object-fit:cover; }
+.arrow { 
+position:absolute; top:40%; background:white; border:none; font-size:40px;
+ padding:10px 15px; cursor:pointer; border-radius:50%; }
+.arrow.left { left:10px; } 
+.arrow.right { right:10px; }
+.banner-text { position:absolute; top:30%; left:50%;
+transform:translateX(-50%); text-align:center; background:rgba(255,255,255,0.9);
+ padding:20px 40px; border-radius:12px; }
+.banner-text button { background:#ff9900; border:none; 
+padding:10px 20px; border-radius:20px; font-weight:bold; cursor:pointer; }
+.trending-title { text-align:center;
+ font-family: Georgia, serif; font-style:italic; 
+ margin:25px 0 15px; font-size:32px; }
+.trending-wrap { display:flex; align-items:center;
+ gap:10px; padding:0 20px; position:relative; }
+.trending-scroll { display:flex; gap:20px; 
+overflow-x:auto; scroll-behavior:smooth; 
+flex:1; padding:10px 0; }
+.trending-scroll::-webkit-scrollbar { display:none; }
+.trend-card { min-width:220px; text-align:center; }
+.trend-card img { width:220px; height:220px; object-fit:cover;
+ border-radius:12px; background:#eee; }
+.trend-card b { display:block; margin-top:10px; font-size:15px; }
+.t-arrow { background:#333; color:white; border:none; font-size:30px;
+ width:45px; height:45px; border-radius:50%; cursor:pointer; flex-shrink:0; }
+.scroll-row { display:flex; gap:15px; overflow-x:auto; padding:15px 20px; }
+.scroll-card { min-width:180px; background:white; border:1px solid #eee; padding:10px; border-radius:10px; }
+.scroll-card img { width:100%; height:160px; object-fit:cover; border-radius:8px; }
+.scroll-card p { font-size:14px; margin:8px 0 4px; height:35px; overflow:hidden; }
+@media (max-width:800px){ .banner{ height:220px; } .trend-card{ min-width:160px; } .trend-card img{ width:160px; height:160px; } }

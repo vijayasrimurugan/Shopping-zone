@@ -1,0 +1,21 @@
+.add-form {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ddd;}
+.add-form h2 {
+  text-align: center;
+  margin-bottom: 10px;}
+.row {
+  display: flex;
+  gap: 15px;}
+.add-btn {
+  background: black !important;
+  padding: 10px !important;
+  margin-top: 10px !important;
+}
