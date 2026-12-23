@@ -1,42 +1,31 @@
-const express = require('express')
-const cors = require('cors')
-const mongoose = require('mongoose')
-const dotenv = require('dotenv')
-const dns=require('dns')
-
-dotenv.config()
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose");
+const dns = require("dns");
+const path = require("path");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
-
-const app = express()
-app.use(cors())
-app.use(express.json())
+require("dotenv").config({ path: path.join(__dirname, ".env") });
+const app = express();
+const PORT = process.env.PORT || 5000;
+app.use(cors());
+app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('connected to db')
-  })
-  .catch(err => console.log(err))
+.then(()=>console.log("MongoDB Connected"))
+.catch((e)=>console.log("MongoDB Error:", e));
 
-const ProductSchema = {
-  name: String,
-  Category: String,
-  price: String,
-  discountedPrice: String,
-  offerPercentage: String,
-  ratings: Number,
-  ratingUsers: Number,
-  image: String,
-  description: String,
-  stock: String
-}
+const Product = mongoose.model("Product", {
+name: String, category: String, price: Number, discountPrice: Number, offerPercentage: Number, ratings: Number, ratingUsers: Number, img: String, desc: String, stock: Number
+});
 
-const Product = mongoose.model('Product', ProductSchema)
+app.post("/add-product", async (req, res) => {
+const p = new Product(req.body);
+await p.save();
+res.send("Added");
+});
 
-app.post('/addProducts', async (req, res) => {
-  const Prod = await Product.create(req.body)
-  res.json({ success: true })
-})
+app.get("/products", async (req, res) => {
+res.send(await Product.find());
+});
 
-app.listen(process.env.PORT, '0.0.0.0', () => {
-  console.log('server running')
-})
+app.listen(PORT, ()=>console.log("Server Running on " + PORT));
